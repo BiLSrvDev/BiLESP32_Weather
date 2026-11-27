@@ -49,7 +49,7 @@ const CMD_MAP = {
   9: "12",		// WSB_CMD_TX_DEBUG_OFF_SLAVE
   10: "13",		// WSB_CMD_SETTXRX_CFG_TEMPERATURE
   11: "14",		// WSB_CMD_APP0_UPD
-  12: "15",		// WSB_CMD_TX_MAX
+  12: "15",		// WSB_CMD_TX_MAX 
 };
 
 var httpd_cmd = 
