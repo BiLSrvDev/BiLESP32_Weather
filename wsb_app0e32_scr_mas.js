@@ -18,23 +18,23 @@ const REG_T = [1, 2, 5, 6, 3, 4, 7, 9, 8, 10];
 const REG_H = [5, 6, 3, 4, 7, 9];
 const REG_P = [5, 6, 7, 10];
 var cmd_descr = {
-    0: "WSB_CMD_TXRX_DATA_TEMPERATURE",
-    1: "WSB_CMD_TXRX_CFG_TEMPERATURE",
-    2: "WSB_CMD_RX_CFG_SLAVE",
-    3: "WSB_CMD_RXTX_DATA_TEMPERATURE",
-    4: "WSB_CMD_RXTX_CFG_TEMPERATURE",
-    5: "WSB_CMD_TX_CFG_SLAVE",
-    6: "WSB_CMD_RX_RESET_APP",
-    7: "WSB_CMD_TX_RESET_SLAVE",
-    8: "WSB_CMD_TX_SENS_OFF_SLAVE",
-    9: "WSB_CMD_TX_SENS_ON_SLAVE",
-    10: "WSB_CMD_NA_SW",
-    11: "WSB_CMD_TX_DEBUG_SLAVE",
-    12: "WSB_CMD_TX_DEBUG_OFF_SLAVE",
-    13: "WSB_CMD_SETTXRX_CFG_TEMPERATURE",
-    14: "WSB_CMD_APP0_UPD",
-    15: "WSB_CMD_RESET",
-    16: "WSB_CMD_TX_MAX"
+    0: "TXRX_DATA_TEMP",
+    1: "TXRX_CFG_TEMP",
+    2: "RX_CFG_SLAVE",
+    3: "RXTX_DATA_TEMP",
+    4: "RXTX_CFG_TEMP",
+    5: "TX_CFG_SLAVE",
+    6: "RX_RESET_APP",
+    7: "TX_RESET_SLAVE",
+    8: "TX_SENS_OFF_SLAVE",
+    9: "SENS_ON_SLAVE",
+    10: "NA_SW",
+    11: "TX_DEBUG_SLAVE",
+    12: "TX_DEBUG_OFF_SLAVE",
+    13: "SETTXRX_CFG_TEMP",
+    14: "APP0_UPD",
+    15: "RESET",
+    16: "TX_MAX"
 };
 const CMD_MAP = {
   0: "3",		// WSB_CMD_RXTX_DATA_TEMPERATURE
@@ -843,7 +843,7 @@ try {
 	}
 
 //
-//	2.2 Times from mcu 
+//	2.2 Times from mcu  
 //
 if (Array.isArray(json_data.time) && json_data.time.length >= 2)
 {
