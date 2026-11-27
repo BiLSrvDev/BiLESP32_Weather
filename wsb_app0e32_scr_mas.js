@@ -18,9 +18,23 @@ const REG_T = [1, 2, 5, 6, 3, 4, 7, 9, 8, 10];
 const REG_H = [5, 6, 3, 4, 7, 9];
 const REG_P = [5, 6, 7, 10];
 var cmd_descr = {
-  0: "WSB_CMD_RXTX_DATA_TEMPERATURE",
-  1: "WSB_CMD_RX_CFG_TEMPERATURE",
-  2: "WSB_CMD_RX_CFG_SLAVE",
+    0: "WSB_CMD_TXRX_DATA_TEMPERATURE",
+    1: "WSB_CMD_TXRX_CFG_TEMPERATURE",
+    2: "WSB_CMD_RX_CFG_SLAVE",
+    3: "WSB_CMD_RXTX_DATA_TEMPERATURE",
+    4: "WSB_CMD_RXTX_CFG_TEMPERATURE",
+    5: "WSB_CMD_TX_CFG_SLAVE",
+    6: "WSB_CMD_RX_RESET_APP",
+    7: "WSB_CMD_TX_RESET_SLAVE",
+    8: "WSB_CMD_TX_SENS_OFF_SLAVE",
+    9: "WSB_CMD_TX_SENS_ON_SLAVE",
+    10: "WSB_CMD_NA_SW",
+    11: "WSB_CMD_TX_DEBUG_SLAVE",
+    12: "WSB_CMD_TX_DEBUG_OFF_SLAVE",
+    13: "WSB_CMD_SETTXRX_CFG_TEMPERATURE",
+    14: "WSB_CMD_APP0_UPD",
+    15: "WSB_CMD_RESET",
+    16: "WSB_CMD_TX_MAX"
 };
 const CMD_MAP = {
   0: "3",		// WSB_CMD_RXTX_DATA_TEMPERATURE
@@ -829,7 +843,7 @@ try {
 	}
 
 //
-//	2.2 Times from mcu
+//	2.2 Times from mcu 
 //
 if (Array.isArray(json_data.time) && json_data.time.length >= 2)
 {
@@ -839,25 +853,25 @@ if (Array.isArray(json_data.time) && json_data.time.length >= 2)
 
 //	2.3 temp_json["rd_fw"]
 //
-if (json_data.rd_fw !== undefined && json_data.rd_fw !== null) 
+if (json_data.cmd_ex !== undefined && json_data.cmd_ex !== null) 
 {
-cmd=parseInt(json_data.rd_fw.toString(), 10);
-    if (!isNaN(cmd)) {
+cmd=(parseInt(json_data.cmd_ex, 10)-41200);
+    if (!isNaN(cmd) && cmd >= 0) {
       $.each(cmd_descr, function (index, value) {
-        if (cmd === parseInt(index, 10) + 41200) {
+        if (cmd === parseInt(index, 10)) {
           $(".srvmode").text(String(value));
           return false;
         }
       });
     }
-
+/*
     if (String(json_data.rd_fw) === "RD_FW" &&
         Array.isArray(json_data.data) &&
         json_data.data[1] != null &&
         String(json_data.data[1]) !== "NULL") {
       $("#esp_urx").val(String(json_data.data[1]) + "\r\n");
       console.log("ok!");
-    }
+    }*/
 };
 	
 //
