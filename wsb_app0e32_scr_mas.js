@@ -859,7 +859,7 @@ cmd=(parseInt(json_data.cmd_ex, 10)-41200);
     if (!isNaN(cmd) && cmd >= 0) {
       $.each(cmd_descr, function (index, value) {
         if (cmd === parseInt(index, 10)) {
-          $(".srvmode").text(String(value));
+          $(".srvcmd").text(String(value));
           return false;
         }
       });
@@ -874,14 +874,31 @@ cmd=(parseInt(json_data.cmd_ex, 10)-41200);
     }*/
 };
 	
+
+//	2.4 temp_json["mode"]
 //
-//	2.4 temp_json["sensors"]
+if (json_data.mode !== undefined && json_data.mode !== null) 
+{
+          $(".srvmode").text(String(json_data.mode));
+}
+/*
+    if (String(json_data.rd_fw) === "RD_FW" &&
+        Array.isArray(json_data.data) &&
+        json_data.data[1] != null &&
+        String(json_data.data[1]) !== "NULL") {
+      $("#esp_urx").val(String(json_data.data[1]) + "\r\n");
+      console.log("ok!");
+    }*/
+};
+	
+//
+//	2.5 temp_json["sensors"]
 //
 if (Array.isArray(json_data.sensor_data) && json_data.sensor_data.length > 0)
 {
 		//console.log("(json_data[sensor_data])");
 //
-//	2.4.1 CRC 
+//	2.5.1 CRC 
 //
 	//arrbufcrc=json_data.sensor_data.length-1;
 	arrbufcrc = json_data.sensor_data.slice(0, -1);
@@ -899,7 +916,7 @@ if (Array.isArray(json_data.sensor_data) && json_data.sensor_data.length > 0)
 	//	{arrbufcrc[i]=json_data.time[i];}
 	REGFAIL = parseInt(json_data.sensor_data[40],16);
 	//
-	//	2.3 Scope RMS scope sensor_data
+	//	2.5 Scope RMS scope sensor_data
 	//
 	//tmpf = 1.0;
 	ind = 0;

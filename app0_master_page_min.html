@@ -25,7 +25,7 @@
     <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar_sensor" aria-controls="#sidebar_sensor" aria-expanded="true" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
     </button>
-  <li class="nav-item">
+  <li class="nav-item app0">
     <a class="nav-link active" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">Задать</a>
     <div class="sys_m menu">
       <a class="menu-item" onclick="fsend(0)">Реж темпер.</a>
@@ -39,7 +39,15 @@
 	  <a class="menu-item" onclick="fsend(8)">Отлад. вкл.</a>
 	  <a class="menu-item" onclick="fsend(9)">Отлад. выкл</a>
 	  <a class="menu-item" onclick="fsend(11)">Зад. время.</a>
-	  <a class="menu-item" onclick="fsend(12)">Обнов. ОС</a>
+	  <a class="menu-item" onclick="fsend(12)">Switch SLAVE</a>
+    </div>
+  </li>
+  <li class="nav-item slave">
+    <a class="nav-link active" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">Задать</a>
+    <div class="sys_m menu">
+      <a class="menu-item" onclick="fsend(1)">Конфиг. сис.</a>
+      <a class="menu-item" onclick="fsend(2)">Сброс мастера</a>
+	  <a class="menu-item" onclick="fsend(2)">Switch APP0</a>	
     </div>
   </li>
   <li class="nav-item">
