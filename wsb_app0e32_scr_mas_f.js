@@ -1,4 +1,4 @@
-// upda9a3
+// upda9a3 
 // https://BiLSrvDev.github.io/BiLESP32_Weather/wsb_app0e32_scr_mas.js
 // reverse panelki dlya debug 
 // function onMessage(event) with 722

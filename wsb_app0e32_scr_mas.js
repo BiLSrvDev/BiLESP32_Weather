@@ -1020,7 +1020,7 @@ console.log("Width "+Math.round((0.0244*parseInt(json_data.sensor_data[26+ind]))
           j++;
         }
       }
-
+ 
       if (id === "GauAirQ" || id === "bme680_gr") {
         const iaq = rIAQItem_convertValue(
           parseInt(json_data.sensor_data[21], 10),
