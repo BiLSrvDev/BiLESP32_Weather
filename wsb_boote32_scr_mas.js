@@ -909,7 +909,7 @@ function submit_uart() {
         //} else {
         //    fetch("/uart.json?n=" + encodeURIComponent(JSON.stringify(uart_json)) + "&", "GET", txjs_ua, 10);
         //}
-	return 0;
+	//return 0;
 }
 
 
