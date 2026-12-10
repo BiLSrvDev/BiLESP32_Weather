@@ -1025,11 +1025,11 @@ try {
 		
 		console.log(e.message);
 		console.log(event.data);
-		return 0;
+		return;
 	}
 }
 else
-	return 0;
+	return;
 
 	
 //
@@ -1072,7 +1072,7 @@ if (json_data["crc16"])
 	if(crc16(arrbufcrc,crc16_int) != true || isNaN(crc16_int) )
 	{
 		console.log("crc16(arrbufcrc,crc16_int) ERROR! arrbufcrc",arrbufcrc,"crc16_int",crc16_int);
-		return 0;
+		return;
 	}	
 	//for(i=0;i<json_data.time.length)
 	//	{arrbufcrc[i]=json_data.time[i];j++;}
@@ -1080,7 +1080,7 @@ if (json_data["crc16"])
 	//	{arrbufcrc[i]=json_data.time[i];}
 }
 else
-{return 0;}
+{return;}
 	
 	//
 	//	2.3 Scope RMS scope sensors

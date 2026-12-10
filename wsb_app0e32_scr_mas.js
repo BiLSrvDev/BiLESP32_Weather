@@ -612,7 +612,7 @@ if($(this).attr('id')=="ens160_AIQ")
 catch (e) {
 		console.log(e.message);
 		//console.log(CanvGaugeArrR);
-		return 0;
+		return;
 }
 
     if (!WSsocket || WSsocket.readyState === WebSocket.CLOSED) {
@@ -839,7 +839,7 @@ try {
 	} catch (e) {
 		console.log(e.message);
 		console.log(event.data);
-		return 0;
+		return;
 	}
 
 //
@@ -908,7 +908,7 @@ if (Array.isArray(json_data.sensor_data) && json_data.sensor_data.length > 0)
 	if(crc16(arrbufcrc,crc16_int) != true || isNaN(crc16_int) )
 	{
 		console.log("crc16(arrbufcrc,crc16_int) ERROR! arrbufcrc",arrbufcrc,"crc16_int",crc16_int);
-		return 0;
+		return;
 	}	
 	//for(i=0;i<json_data.time.length)
 	//	{arrbufcrc[i]=json_data.time[i];j++;}
