@@ -889,7 +889,6 @@ if (json_data.mode !== undefined && json_data.mode !== null)
       $("#esp_urx").val(String(json_data.data[1]) + "\r\n");
       console.log("ok!");
     }*/
-};
 	
 //
 //	2.5 temp_json["sensors"]
