@@ -1,0 +1,38 @@
+<ul class="nav nav-tabs nav-underline" >
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar_sensor" aria-controls="#sidebar_sensor" aria-expanded="true" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+  <li class="nav-item app0">
+    <a class="nav-link active" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">Задать</a>
+    <div class="sys_m menu">
+      <a class="menu-item" onclick="fsend(0)">Реж темпер.</a>
+      <hr class="menu-divider">
+      <a class="menu-item" onclick="fsend(2)">Конфиг. сис.</a>
+      <a class="menu-item" onclick="fsend(3)">Сброс мастера</a>
+	  <a class="menu-item" onclick="fsend(4)">Сброс слейва</a>
+	  <a class="menu-item" onclick="fsend(5)">Откл. сенс.</a>
+	  <a class="menu-item" onclick="fsend(6)">Вкл. сенс.</a>
+<!--	  <a class="menu-item" onclick="fsend(7)">Перекл. прог.</a> !-->
+	  <a class="menu-item" onclick="fsend(8)">Отлад. вкл.</a>
+	  <a class="menu-item" onclick="fsend(9)">Отлад. выкл</a>
+	  <a class="menu-item" onclick="fsend(11)">Зад. время.</a>
+	  <a class="menu-item" onclick="fsend(12)">Switch SLAVE</a> 
+    </div>
+  </li>
+  <li class="nav-item slave">
+    <a class="nav-link active" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">Задать</a>
+    <div class="sys_m menu">
+      <a class="menu-item" onclick="fsend(1)">Конфиг. сис.</a>
+      <a class="menu-item" onclick="fsend(2)">Сброс мастера</a>
+	  <a class="menu-item" onclick="fsend(2)">Switch APP0</a>	
+    </div>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#" role="button" data-bs-toggle="menu" aria-expanded="false" aria-disabled="true">Считать</a>
+    <div class="menu rd_false">
+      <a class="menu-item" onclick="frx(1)">Конфиг темпер.</a>
+      <hr class="menu-divider">
+      <a class="menu-item" onclick="frx(2)">Конфиг мастера</a>
+    </div>
+  </li>
+</ul>
