@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
@@ -7,43 +8,55 @@
 <link href="https://bilsrvdev.github.io/BiLESP32_Weather/dashboard.css" rel="stylesheet">
 <link href="https://www.jqueryscript.net/css/jquerysctipttop.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js" charset="utf-8">
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js" charset="utf-8"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://canvas-gauges.com/download/latest/all/gauge.min.js">
-</script>
-<script src="https://bilsrv.github.io/WSBSrvWeatherPub/GaugeMeter.js">
-</script>
-<style>
-</style>
+<script src="https://canvas-gauges.com/download/latest/all/gauge.min.js"></script>
+<script src="https://bilsrv.github.io/WSBSrvWeatherPub/GaugeMeter.js"></script>
 <title>WSB_Server</title>
+</head>
 <body>
 <div class="container-fluid bg-body rounded">
-<header class="navbar sticky-top bg-dark bg-gradient flex-md-nowrap shadow-xl p-3 bg-body rounded " data-bs-theme="dark">
-<div class="nav-overflow" data-bs-toggle="nav-overflow" id="underbar_sensor">
+  <header class="navbar sticky-top bg-dark bg-gradient flex-md-nowrap shadow-xl p-3 bg-body rounded" data-bs-theme="dark">
+    <div class="nav-overflow" data-bs-toggle="nav-overflow" id="underbar_sensor"></div>
+  </header>
+  <div class="row bg-secondary justify-content-center">
+    <div class="col-3 order sidebar collapse show" style="background-color:lightgray" id="sidebar_sensor"></div>
+    <div class="col-9 align-items-center px-2">
+      <main class="pmain text-white col-sm-auto"></main>
+    </div>
+  </div>
+</div>
 
-</div>
-</header>
-<div class="row bg-secondary justify-content-center">
-<div class="col-3 order sidebar collapse show" style="background-color:lightgray" id="sidebar_sensor"> 
-</div>
-<div class="col-9 align-items-center px-2">
-<main class="pmain text-white col-sm-auto">
-</main>
-</div
-</div>
-	
+<script type="text/javascript" src="https://bilsrvdev.github.io/BiLESP32_Weather/wsb_app0e32_scr_mas.js"></script>
+<script type="text/javascript">
+$(function () {
+    var BASE = "https://bilsrvdev.github.io/BiLESP32_Weather/";
 
+    // --- Верхняя панель ---
+    $("#underbar_sensor").load(
+        BASE + "wsb_app0e32_underbar.html",
+        function (response, status, xhr) {
+            if (status === "error") {
+                console.error("Underbar load FAILED:", xhr.status, xhr.statusText, BASE + "wsb_app0e32_underbar.html");
+                return;
+            }
+            console.log("Underbar loaded OK, bytes:", response.length);
+            // Если в scr_mas.js есть инициализатор nav-overflow — перезапускаем
+            if (typeof window.initNavOverflow === "function") window.initNavOverflow();
+            if (typeof window.navOverflowInit === "function") window.navOverflowInit();
+        }
+    );
 
+    // --- Основной контент ---
+    $(".pmain").load(BASE + "main_app0e32_act.html", function (r, s, x) {
+        if (s === "error") console.error("Main load FAILED:", x.status, x.statusText);
+    });
 
-</div>
-</div>
-	
-	
-	
+    // --- Сайдбар ---
+    $("#sidebar_sensor").load(BASE + "side_app0e32_act.html", function (r, s, x) {
+        if (s === "error") console.error("Sidebar load FAILED:", x.status, x.statusText);
+    });
+});
+</script>
 </body>
 </html>
-<script type="text/javascript">$("#underbar_sensor").load("https://bilsrvdev.github.io/BiLESP32_Weather/wsb_app0e32_underbar.html").html(),$(".pmain").load("https://bilsrvdev.github.io/BiLESP32_Weather/main_app0e32_act.html").html(),$("#sidebar_sensor").load("https://bilsrvdev.github.io/BiLESP32_Weather/side_app0e32_act.html").html()
-</script>
-<script type="text/javascript" src="https://bilsrvdev.github.io/BiLESP32_Weather/wsb_app0e32_scr_mas.js">
-</script>
