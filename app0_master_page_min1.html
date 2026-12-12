@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+<link href="https://bilsrvdev.github.io/BiLESP32_Weather/dashboard.css" rel="stylesheet">
+<link href="https://www.jqueryscript.net/css/jquerysctipttop.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js" charset="utf-8"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://canvas-gauges.com/download/latest/all/gauge.min.js"></script>
+<script src="https://bilsrv.github.io/WSBSrvWeatherPub/GaugeMeter.js"></script>
+<title>WSB_Server</title>
+</head>
+<body>
+<div class="container-fluid bg-body rounded">
+  <header class="navbar sticky-top bg-dark bg-gradient flex-md-nowrap shadow-xl p-3 bg-body rounded" data-bs-theme="dark">
+    <div class="nav-overflow" data-bs-toggle="nav-overflow" id="underbar_sensor">
+	  
+	  <ul class="nav nav-tabs nav-underline" >
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar_sensor" aria-controls="#sidebar_sensor" aria-expanded="true" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+  <li class="nav-item app0">
+    <a class="nav-link active" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">Задать</a>
+    <div class="sys_m menu">
+      <a class="menu-item" onclick="fsend(0)">Реж темпер.</a>
+      <hr class="menu-divider">
+      <a class="menu-item" onclick="fsend(2)">Конфиг. сис.</a>
+      <a class="menu-item" onclick="fsend(3)">Сброс мастера</a>
+	  <a class="menu-item" onclick="fsend(4)">Сброс слейва</a>
+	  <a class="menu-item" onclick="fsend(5)">Откл. сенс.</a>
+	  <a class="menu-item" onclick="fsend(6)">Вкл. сенс.</a>
+<!--	  <a class="menu-item" onclick="fsend(7)">Перекл. прог.</a> !-->
+	  <a class="menu-item" onclick="fsend(8)">Отлад. вкл.</a>
+	  <a class="menu-item" onclick="fsend(9)">Отлад. выкл</a>
+	  <a class="menu-item" onclick="fsend(11)">Зад. время.</a>
+	  <a class="menu-item" onclick="fsend(12)">Switch SLAVE</a> 
+    </div>
+  </li>
+  <li class="nav-item slave">
+    <a class="nav-link active" href="#" role="button" data-bs-toggle="menu" aria-expanded="false">Задать</a>
+    <div class="sys_m menu">
+      <a class="menu-item" onclick="fsend(1)">Конфиг. сис.</a>
+      <a class="menu-item" onclick="fsend(2)">Сброс мастера</a>
+	  <a class="menu-item" onclick="fsend(2)">Switch APP0</a>	
+    </div>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#" role="button" data-bs-toggle="menu" aria-expanded="false" aria-disabled="true">Считать</a>
+    <div class="menu rd_false">
+      <a class="menu-item" onclick="frx(1)">Конфиг темпер.</a>
+      <hr class="menu-divider">
+      <a class="menu-item" onclick="frx(2)">Конфиг мастера</a>
+    </div>
+  </li>
+</ul>
+	  
+	  </div>
+  </header>
+  <div class="row bg-secondary justify-content-center">
+    <div class="col-3 order sidebar collapse show" style="background-color:lightgray" id="sidebar_sensor"></div>
+    <div class="col-9 align-items-center px-2">
+      <main class="pmain text-white col-sm-auto"></main>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript" src="https://bilsrvdev.github.io/BiLESP32_Weather/wsb_app0e32_scr_mas.js"></script>
+<script type="text/javascript">
+$(function () {
+    var BASE = "https://bilsrvdev.github.io/BiLESP32_Weather/";
+
+    // --- Верхняя панель ---
+
+
+    // --- Основной контент ---
+    $(".pmain").load(BASE + "main_app0e32_act.html", function (r, s, x) {
+        if (s === "error") console.error("Main load FAILED:", x.status, x.statusText);
+    });
+
+    // --- Сайдбар ---
+    $("#sidebar_sensor").load(BASE + "side_app0e32_act.html", function (r, s, x) {
+        if (s === "error") console.error("Sidebar load FAILED:", x.status, x.statusText);
+    });
+});
+</script>
+</body>
+</html>
