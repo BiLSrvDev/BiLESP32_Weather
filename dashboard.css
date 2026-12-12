@@ -1,5 +1,4 @@
 
-header.navbar > .nav-overflow { flex: 1 1 auto; min-width: 0; }
 .bi {
   display: inline-block;
   width: 1rem;
@@ -35,10 +34,7 @@ header.navbar > .nav-overflow { flex: 1 1 auto; min-width: 0; }
 }
 
 /* Принудительно делаем текст и фон читаемыми */
-header.navbar {
-  color: #fff !important;
-  background-color: #212529 !important; /* Тёмный фон */
-}
+
 
 header.navbar > .nav-overflow { 
   flex: 1 1 auto; 
@@ -47,6 +43,12 @@ header.navbar > .nav-overflow {
   align-items: center;
 }
 
+/*
+ * Navbar
+header.navbar {
+  color: #fff !important;
+  background-color: #212529 !important; 
+}
 header.navbar .nav-link {
   color: rgba(255, 255, 255, 0.8) !important;
 }
@@ -64,9 +66,6 @@ header.navbar .navbar-toggler-icon {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
-/*
- * Navbar
-
 
 .navbar-brand { 
   padding-top: .75rem;
@@ -78,4 +77,3 @@ header.navbar .navbar-toggler-icon {
 .navbar .form-control {
   padding: .75rem 1rem;
 }
- */
