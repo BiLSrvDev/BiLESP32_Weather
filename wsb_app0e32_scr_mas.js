@@ -5,6 +5,7 @@
 
 let reconnectAttempts = 0;
 let reconnectTimer = null;
+let json_data;
 const MAX_RECONNECT_ATTEMPTS = 10;
 const BASE_DELAY = 1000;
 const MAX_DELAY = 10000;
@@ -32,9 +33,13 @@ var cmd_descr = {
     11: "TX_DEBUG_SLAVE",
     12: "TX_DEBUG_OFF_SLAVE",
     13: "SETTXRX_CFG_TEMP",
-    14: "APP0_UPD",
+    14: "SLAVE_UPD",
     15: "RESET",
     16: "TX_MAX"
+};
+var cmd_mode = {
+    0: "APP0_MAIN",
+    1: "SLAVE_MAIN",
 };
 const CMD_MAP = {
   0: "3",		// WSB_CMD_RXTX_DATA_TEMPERATURE
@@ -48,9 +53,74 @@ const CMD_MAP = {
   8: "11",		// WSB_CMD_TX_DEBUG_SLAVE				
   9: "12",		// WSB_CMD_TX_DEBUG_OFF_SLAVE
   10: "13",		// WSB_CMD_SETTXRX_CFG_TEMPERATURE
-  11: "14",		// WSB_CMD_APP0_UPD
+  11: "14",		// WSB_CMD_SLAVE_UPD
   12: "15",		// WSB_CMD_TX_MAX 
 };
+
+
+// SWitch SLAVE
+$('#SwChSl').on('change', function() {
+
+const isChecked = this.checked; 
+const $el = $(".srvmode");	
+if (($el.first().text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
+{
+const cmd = $el.length ? $el.first().text().trim() : null;
+    if (!isNaN(cmd) && cmd >= 0) {
+      //$.each(cmd_descr, function (index, value) {
+        if ((cmd === cmd_mode[0])) {
+			if (isChecked) {
+				$('#SwChSl').prop('disabled', true);
+				fsend(10);
+				console.log('SWITCH TO SLAVE');
+				this.prop('checked', false);
+			}
+            //$('#SwChSl').trigger('click');
+        }
+      //});
+    }
+}
+	
+// SWitch APP0
+$('#SwChAp').on('change', function() {
+
+const isChecked = this.checked; 
+const $el = $(".srvmode");	
+if (($el.first().text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
+{
+const cmd = $el.length ? $el.first().text().trim() : null;
+    if (!isNaN(cmd) && cmd >= 0) {
+      //$.each(cmd_descr, function (index, value) {
+        if ((cmd === cmd_mode[1])) {
+			if (isChecked) {
+				$('#SwChAp').prop('disabled', true);
+				fsend(10);
+				console.log('SWITCH TO APP');
+				this.prop('checked', false);
+			}
+            //$('#SwChSl').trigger('click');
+        }
+      //});
+    }
+}
+/*
+    if (String(json_data.rd_fw) === "RD_FW" &&
+        Array.isArray(json_data.data) &&
+        json_data.data[1] != null &&
+        String(json_data.data[1]) !== "NULL") {
+      $("#esp_urx").val(String(json_data.data[1]) + "\r\n");
+      console.log("ok!");
+}*/
+// https://getbootstrap.com/docs/5.0/forms/checks-radios/	
+// Включить
+// $('#flexSwitchCheckDefault').prop('checked', true);
+// Выключить
+// $('#flexSwitchCheckDefault').prop('checked', false);
+// Переключить (инвертировать)
+// $('#flexSwitchCheckDefault').prop('checked', function(i, current) {
+// return !current;
+});
+
 
 var httpd_cmd = 
 {
@@ -825,7 +895,7 @@ function onMessage(event)
   let REGFAIL = 0;
   let ind = 0, j = 0, cmd = 0, crc16_int = 0;
   let Pdat = 0.0, RMSt = 0.0, RMSh = 0.0, RMSp = 0.0;
-  let json_data;
+  
 //
 //	2.1	Processing 'onMessage'
 //
@@ -879,7 +949,26 @@ cmd=(parseInt(json_data.cmd_ex, 10)-41200);
 //
 if (json_data.mode !== undefined && json_data.mode !== null) 
 {
-          $(".srvmode").text(String(json_data.mode));
+$(".srvmode").text(String(json_data.mode));
+
+const $el = $(".srvmode");	
+if ($el.first().text().trim() !== null) 
+{
+const cmd = $el.length ? $el.first().text().trim() : null;
+    if (!isNaN(cmd) && cmd >= 0) {
+      //$.each(cmd_descr, function (index, value) {
+        if ((cmd === cmd_descr[1])) {
+			$('#SwChSl').prop('disabled', false);
+            //$('#SwChSl').trigger('click');
+        }
+        if ((cmd === cmd_descr[0])) {
+			$('#SwChAp').prop('disabled', false);
+            //$('#SwChSl').trigger('click');
+        }
+      //});
+    }
+}
+	
 }
 /*
     if (String(json_data.rd_fw) === "RD_FW" &&
