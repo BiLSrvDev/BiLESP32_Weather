@@ -64,15 +64,13 @@ $('#SwChSlAp').on('change', function() {
 const isChecked = this.checked; 
 const $el = $(".srvmode");	
 	
-console.log('SwChSlAp change'+$el);
-console.log($el.text().trim());
-console.log(cmd_mode[0]);
+console.log('SwChSlAp change');
 	
 if (($el.text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
 {
 	const cmd = $el.length ? $el.text().trim() : null;
 	
-    if (!isNaN(cmd) && cmd >= 0) {
+    if (!isNaN(cmd) && cmd !== null) {
         if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
 			if (isChecked) {
 				$('#SwChSlAp').prop('disabled', true);
