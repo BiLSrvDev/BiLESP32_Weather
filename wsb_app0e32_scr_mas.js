@@ -59,7 +59,7 @@ const CMD_MAP = {
 
 
 // SWitch SLAVE
-$('#SwChSl').on('change', function() {
+$('#SwChSlAp').on('change', function() {
 
 const isChecked = this.checked; 
 const $el = $(".srvmode");	
@@ -68,11 +68,11 @@ if (($el.first().text().trim() !== null) && (json_data.mode !== undefined && jso
 const cmd = $el.length ? $el.first().text().trim() : null;
     if (!isNaN(cmd) && cmd >= 0) {
       //$.each(cmd_descr, function (index, value) {
-        if ((cmd === cmd_mode[0])) {
+        if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
 			if (isChecked) {
-				$('#SwChSl').prop('disabled', true);
+				$('#SwChSlAp').prop('disabled', true);
 				fsend(10);
-				console.log('SWITCH TO SLAVE');
+				console.log('SWITCH TO APP/SLAVE');
 				this.prop('checked', false);
 			}
             //$('#SwChSl').trigger('click');
@@ -80,29 +80,7 @@ const cmd = $el.length ? $el.first().text().trim() : null;
       //});
     }
 }
-	
-// SWitch APP0
-$('#SwChAp').on('change', function() {
 
-const isChecked = this.checked; 
-const $el = $(".srvmode");	
-if (($el.first().text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
-{
-const cmd = $el.length ? $el.first().text().trim() : null;
-    if (!isNaN(cmd) && cmd >= 0) {
-      //$.each(cmd_descr, function (index, value) {
-        if ((cmd === cmd_mode[1])) {
-			if (isChecked) {
-				$('#SwChAp').prop('disabled', true);
-				fsend(10);
-				console.log('SWITCH TO APP');
-				this.prop('checked', false);
-			}
-            //$('#SwChSl').trigger('click');
-        }
-      //});
-    }
-}
 /*
     if (String(json_data.rd_fw) === "RD_FW" &&
         Array.isArray(json_data.data) &&
@@ -957,15 +935,10 @@ if ($el.first().text().trim() !== null)
 const cmd = $el.length ? $el.first().text().trim() : null;
     if (!isNaN(cmd) && cmd >= 0) {
       //$.each(cmd_descr, function (index, value) {
-        if ((cmd === cmd_descr[1])) {
+        if ((cmd === cmd_descr[0]) || (cmd === cmd_descr[1])) {
 			$('#SwChSl').prop('disabled', false);
-            //$('#SwChSl').trigger('click');
-        }
-        if ((cmd === cmd_descr[0])) {
 			$('#SwChAp').prop('disabled', false);
-            //$('#SwChSl').trigger('click');
         }
-      //});
     }
 }
 	
