@@ -61,13 +61,14 @@ const CMD_MAP = {
 // SWitch SLAVE
 $('#SwChSlAp').on('change', function() {
 
+console.log('SwChSlAp change');
 const isChecked = this.checked; 
 const $el = $(".srvmode");	
 if (($el.first().text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
 {
-const cmd = $el.length ? $el.first().text().trim() : null;
+	const cmd = $el.length ? $el.first().text().trim() : null;
+	
     if (!isNaN(cmd) && cmd >= 0) {
-      //$.each(cmd_descr, function (index, value) {
         if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
 			if (isChecked) {
 				$('#SwChSlAp').prop('disabled', true);
@@ -75,9 +76,7 @@ const cmd = $el.length ? $el.first().text().trim() : null;
 				console.log('SWITCH TO APP/SLAVE');
 				this.prop('checked', false);
 			}
-            //$('#SwChSl').trigger('click');
         }
-      //});
     }
 }
 
