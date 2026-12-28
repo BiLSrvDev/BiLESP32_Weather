@@ -28,21 +28,36 @@
   </div>
 </div>
 
-<script type="text/javascript" src="https://bilsrvdev.github.io/BiLESP32_Weather/wsb_app0e32_scr_mas.js"></script>
+
 <script type="text/javascript">
 $(function() {
     var baseURL = "https://bilsrvdev.github.io/BiLESP32_Weather/";
-    
-    // Загрузка верхней панели
-    $("#underbar_sensor").load(baseURL + "wsb_app0e32_underbar.html", function(response, status, xhr) {
-        if (status == "error") {
-            console.error("Ошибка загрузки верхней панели: " + xhr.status + " " + xhr.statusText);
-        }
+
+    function reportLoad(name) {
+        return function(response, status, xhr) {
+            if (status === "error") {
+                console.error("Ошибка загрузки " + name + ": " + xhr.status + " " + xhr.statusText);
+            }
+        };
+    }
+
+    // 1) Параллельно грузим три HTML-фрагмента. .load() возвращает jqXHR-промис.
+    var pUnder = $("#underbar_sensor").load(baseURL + "wsb_app0e32_underbar.html", reportLoad("верхней панели"));
+    var pMain  = $(".pmain").load(baseURL + "main_app0e32_act.html",       reportLoad("основного контента"));
+    var pSide  = $("#sidebar_sensor").load(baseURL + "wsb_app0e32_side.html", reportLoad("сайдбара"));
+
+    // 2) Только когда ВСЕ фрагменты в DOM — грузим и исполняем основной скрипт.
+    //    Только так гарантировано, что #SwChSlAp (в сайдбаре) и все <canvas> (в main)
+    //    уже существуют на момент привязки обработчиков и инициализации шкал.
+    $.when(pUnder, pMain, pSide).done(function() {
+        $.getScript(baseURL + "wsb_app0e32_scr_mas.js")
+            .done(function()  { console.log("wsb_app0e32_scr_mas.js загружен"); })
+            .fail(function(xhr, status, err) {
+                console.error("Не удалось загрузить wsb_app0e32_scr_mas.js:", status, err);
+            });
+    }).fail(function() {
+        console.error("Один из HTML-фрагментов не загрузился — основной скрипт не запускаем");
     });
-    
-    // Загрузка остального контента
-    $(".pmain").load(baseURL + "main_app0e32_act.html");
-    $("#sidebar_sensor").load(baseURL + "side_app0e32_act.html");
 });
 </script>
 </body>

@@ -61,12 +61,16 @@ const CMD_MAP = {
 // SWitch SLAVE
 $('#SwChSlAp').on('change', function() {
 
-console.log('SwChSlAp change');
 const isChecked = this.checked; 
 const $el = $(".srvmode");	
-if (($el.first().text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
+	
+console.log('SwChSlAp change'+$el);
+console.log($el.text().trim());
+console.log(cmd_mode[0]);
+	
+if (($el.text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
 {
-	const cmd = $el.length ? $el.first().text().trim() : null;
+	const cmd = $el.length ? $el.text().trim() : null;
 	
     if (!isNaN(cmd) && cmd >= 0) {
         if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
