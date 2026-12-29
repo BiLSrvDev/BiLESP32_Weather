@@ -70,9 +70,7 @@ if (($el.text().trim() !== null) && (json_data.mode !== undefined) && (json_data
 {
 	const cmd = $el.length ? $el.text().trim() : null;
 	
-	console.log(cmd);
-	
-    if (!isNaN(cmd) && cmd !== null) {
+    if (cmd !== null) {
 		
 		console.log('if (!isNaN(cmd) && cmd !== null)');
 		
