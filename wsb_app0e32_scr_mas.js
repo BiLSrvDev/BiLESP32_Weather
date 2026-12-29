@@ -61,31 +61,23 @@ const CMD_MAP = {
 // SWitch SLAVE
 $('#SwChSlAp').on('change', function() {
 
-const isChecked = this.checked; 
+const isChecked = this.checked;
+const $self = $(this);
 const $el = $(".srvmode");	
-	
-	console.log(isChecked);
+console.log(isChecked);
+if (!isChecked || json_data.mode === undefined || json_data.mode === null) return;
+const cmd = $el.length ? $el.text().trim() : null;
 	
 if (($el.text().trim() !== null) && (json_data.mode !== undefined) && (json_data.mode !== null) ) 
 {
-	const cmd = $el.length ? $el.text().trim() : null;
-	
-    if (cmd !== null) {
-		
 		console.log('if (!isNaN(cmd) && cmd !== null)');
-		
-        if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
-			
-			console.log('if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1]))');
-			
-			if (isChecked) {
-				$('#SwChSlAp').prop('disabled', true);
+        if ((cmd !== null) && (cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
+		console.log('if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1]))');
+				$self.prop('disabled', true);
 				fsend(10);
 				console.log('SWITCH TO APP/SLAVE');
-				this.prop('checked', false);
-			}
+				$self.prop('checked', false);
         }
-    }
 }
 
 /*
