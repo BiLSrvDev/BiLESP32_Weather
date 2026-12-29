@@ -939,7 +939,7 @@ if ($el.first().text().trim() !== null)
 const cmd = $el.length ? $el.first().text().trim() : null;
 const isChecked = $('#SwChSlAp').checked;
       //$.each(cmd_descr, function (index, value) {
-        if (((($('#SwChSlAp').checked))) && (cmd !== null) && (cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) 
+        if ((isChecked) && (cmd !== null) && ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1]))) 
 		{
 			$('#SwChSlAp').prop('disabled', false);
 			$('#SwChSlAp').prop('checked', false);
