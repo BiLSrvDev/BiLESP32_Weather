@@ -68,7 +68,12 @@ if (($el.text().trim() !== null) && (json_data.mode !== undefined && json_data.m
 {
 	const cmd = $el.length ? $el.text().trim() : null;
 	
+	console.log(cmd);
+	
     if (!isNaN(cmd) && cmd !== null) {
+		
+		console.log('if (!isNaN(cmd) && cmd !== null)');
+		
         if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
 			
 			console.log('if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1]))');
