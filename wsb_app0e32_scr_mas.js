@@ -15,6 +15,7 @@ var CanvGaugeArrP = [];
 var CanvGaugeArrH = [];
 var CanvGaugeArrOther = [];
 var CanvGaugeMap = {};
+var trig_SwChSlAp = 0;
 const REG_T = [1, 2, 5, 6, 3, 4, 7, 9, 8, 10];
 const REG_H = [5, 6, 3, 4, 7, 9];
 const REG_P = [5, 6, 7, 10];
@@ -65,7 +66,11 @@ const isChecked = this.checked;
 const $self = $(this);
 const $el = $(".srvmode");	
 
-if (!isChecked || json_data.mode === undefined || json_data.mode === null) return;
+if (!isChecked || json_data.mode === undefined || json_data.mode === null) 
+	{
+	trig_SwChSlAp = 0;
+	return;
+	}
 const cmd = $el.length ? $el.text().trim() : null;
 	
 if (($el.text().trim() !== null) && (json_data.mode !== undefined) && (json_data.mode !== null) ) 
@@ -74,6 +79,7 @@ if (($el.text().trim() !== null) && (json_data.mode !== undefined) && (json_data
         if ((cmd !== null) && (cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
 		//console.log('if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1]))');
 				fsend(10);
+				trig_SwChSlAp = 1;
 				console.log('SWITCH TO APP/SLAVE');
 				$self.prop('disabled', true);
 				$self.prop('checked', false);
@@ -932,11 +938,11 @@ if ($el.first().text().trim() !== null)
 {
 const cmd = $el.length ? $el.first().text().trim() : null;
       //$.each(cmd_descr, function (index, value) {
-        if ((cmd !== null) && (cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
+        if ((trig_SwChSlAp == 1) && (cmd !== null) && (cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
 			$('#SwChSlAp').prop('disabled', false);
-			
 			httpd_cmd.command = CMD_MAP[12];
 			sendHttpdCmd();
+			trig_SwChSlAp = 0;
         }
 }
 	
