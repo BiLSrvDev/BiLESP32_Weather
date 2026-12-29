@@ -64,7 +64,9 @@ $('#SwChSlAp').on('change', function() {
 const isChecked = this.checked; 
 const $el = $(".srvmode");	
 	
-if (($el.text().trim() !== null) && (json_data.mode !== undefined && json_data.mode !== null) ) 
+	console.log(isChecked);
+	
+if (($el.text().trim() !== null) && (json_data.mode !== undefined) && (json_data.mode !== null) ) 
 {
 	const cmd = $el.length ? $el.text().trim() : null;
 	
