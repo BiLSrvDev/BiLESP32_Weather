@@ -54,7 +54,7 @@ const CMD_MAP = {
   9: "12",		// WSB_CMD_TX_DEBUG_OFF_SLAVE
   10: "13",		// WSB_CMD_SETTXRX_CFG_TEMPERATURE
   11: "14",		// WSB_CMD_SLAVE_UPD
-  12: "15",		// WSB_CMD_TX_MAX 
+  12: "15",		// WSB_CMD_RESET 
 };
 
 
@@ -64,18 +64,18 @@ $('#SwChSlAp').on('change', function() {
 const isChecked = this.checked;
 const $self = $(this);
 const $el = $(".srvmode");	
-console.log(isChecked);
+
 if (!isChecked || json_data.mode === undefined || json_data.mode === null) return;
 const cmd = $el.length ? $el.text().trim() : null;
 	
 if (($el.text().trim() !== null) && (json_data.mode !== undefined) && (json_data.mode !== null) ) 
 {
-		console.log('if (!isNaN(cmd) && cmd !== null)');
+		//console.log('if (!isNaN(cmd) && cmd !== null)');
         if ((cmd !== null) && (cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
-		console.log('if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1]))');
-				$self.prop('disabled', true);
+		//console.log('if ((cmd === cmd_mode[0]) || (cmd === cmd_mode[1]))');
 				fsend(10);
 				console.log('SWITCH TO APP/SLAVE');
+				$self.prop('disabled', true);
 				$self.prop('checked', false);
         }
 }
@@ -920,7 +920,6 @@ cmd=(parseInt(json_data.cmd_ex, 10)-41200);
       console.log("ok!");
     }*/
 };
-	
 
 //	2.4 temp_json["mode"]
 //
@@ -932,13 +931,13 @@ const $el = $(".srvmode");
 if ($el.first().text().trim() !== null) 
 {
 const cmd = $el.length ? $el.first().text().trim() : null;
-    if (!isNaN(cmd) && cmd >= 0) {
       //$.each(cmd_descr, function (index, value) {
-        if ((cmd === cmd_descr[0]) || (cmd === cmd_descr[1])) {
-			$('#SwChSl').prop('disabled', false);
-			$('#SwChAp').prop('disabled', false);
+        if ((cmd !== null) && (cmd === cmd_mode[0]) || (cmd === cmd_mode[1])) {
+			$('#SwChSlAp').prop('disabled', false);
+			
+			httpd_cmd.command = CMD_MAP[12];
+			sendHttpdCmd();
         }
-    }
 }
 	
 }
